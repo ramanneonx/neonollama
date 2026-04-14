@@ -1,0 +1,1 @@
+2026-03-23T11:54:51.782680 | ALLOWED | tool=manage_file_system | risk=MEDIUM | cmd='mkdir data/test_audit_dir' | outcome='Folder created: D:\\cdrive\\Desktop\\data/test_audit_dir'

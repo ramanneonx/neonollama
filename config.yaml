@@ -1,0 +1,76 @@
+neon:
+  name: "Neon"
+  version: "3.0.0"
+  wake_words: ["hey neon", "neon", "hello neon", "wake up neon"]
+  trigger_word: "neon"
+  conversation_timeout: 30  # seconds of inactivity before exiting conversation mode
+  default_mode: "ollama"    # "ollama" | "api" | "system"
+
+voice:
+  tts_engine: "edge"        # "edge" (online, high quality) or "pyttsx3" (offline fallback)
+  edge_voice: "en-US-AriaNeural"
+  edge_rate: "+15%"
+  pyttsx3_rate: 185
+  pyttsx3_volume: 1.0
+  stt_model: "base.en"      # whisper model: tiny.en, base.en, small.en, medium.en
+  listen_timeout: 7         # seconds to listen after wake word
+
+ollama:
+  model: "gemma3:4b"
+  url: "http://localhost:11434"
+  fallback_model: "qwen2.5:1.5b"
+  timeout: 120
+  context_window: 4096
+
+api_keys:
+  # Set actual keys via environment variables or replace placeholders below
+  # grok: "your-grok-api-key-here"   # or set GROK_API_KEY env var
+  # groq: "your-groq-api-key-here"   # or set GROQ_API_KEY env var
+  # gemini: "AIza..."                 # or set GEMINI_API_KEY env var
+  # openai: "sk-..."                  # or set OPENAI_API_KEY env var
+
+cloud:
+  groq_model: "llama-3.3-70b-versatile"
+  grok_model: "grok-beta"
+  grok_base_url: "https://api.x.ai/v1"
+  gemini_model: "gemini-1.5-flash"
+
+memory:
+  db_path: "data/neon_memory.db"
+  json_path: "data/neon_memory.json"
+  chroma_path: "data/chroma_db"
+  max_recall: 12
+  auto_save: true
+  short_term_size: 12
+  dreaming_interval: 3600  # seconds between learning cycles
+
+perception:
+  ocr_interval: 3.0           # seconds between OCR sweeps
+  screen_capture_fps: 0.5     # frames per second for screen watcher
+  focal_radius: 150           # pixels around cursor for focal OCR
+  vision_enabled: true        # requires llava model in Ollama
+  vision_interval: 30         # seconds between vision analysis
+
+system:
+  autostart: false
+  minimize_to_tray: true
+  confirmation_required: ["delete", "shutdown", "restart", "format", "uninstall", "empty recycle"]
+  web_port: 8000
+  web_host: "127.0.0.1"
+  native_width: 460
+  native_height: 740
+  debug: false
+
+security:
+  permission_threshold: "MEDIUM"   # LOW, MEDIUM, HIGH
+  blocked_patterns:
+    - 'format\s+[a-z]:'
+    - 'rm\s+-rf\s+/'
+    - 'del\s+/[fsq]+\s+[a-z]:\\'
+    - 'remove-item.*-recurse.*c:\\'
+    - 'shutdown\s*/[srf]'
+    - 'reg\s+delete\s+hklm'
+    - 'cipher\s+/w'
+    - 'bcdedit'
+    - 'diskpart'
+    - 'taskkill.*system'

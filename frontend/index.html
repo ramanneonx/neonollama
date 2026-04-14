@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N.E.O.N — Perception System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="drag-region">
+    
+    <!-- Title Bar -->
+    <div class="title-bar drag-region">
+        <div class="title-left">
+            <span class="neon-icon">◆</span>
+            <span class="neon-title">N.E.O.N.</span>
+            <span class="neon-subtitle">NOT EVERYONE ON NETWORK</span>
+        </div>
+        <div class="title-right no-drag">
+            <button id="btn-minimize">_</button>
+            <button id="btn-close">✕</button>
+        </div>
+    </div>
+
+    <div class="app-container no-drag">
+        <!-- Sidebar - Live Context & Stats -->
+        <aside class="context-panel glass-panel">
+            <div class="panel-header">
+                <h2>👁 OVERWATCH</h2>
+                <div class="pulse-dot"></div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">CPU</span>
+                    <span class="stat-value" id="stat-cpu">--%</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">RAM</span>
+                    <span class="stat-value" id="stat-ram">--%</span>
+                </div>
+            </div>
+
+            <div class="context-feed">
+                <h3>LIVE CONTEXT</h3>
+                <div id="context-stream" class="terminal-text">
+                    <div class="context-entry sys-entry">[SYS] Perception array initializing...</div>
+                </div>
+            </div>
+
+            <!-- Focus Panel (MindTimer Integration) -->
+            <div class="focus-panel">
+                <h3>FOCUS ENGINE</h3>
+                <div id="focus-timers">
+                    <!-- Dynamic timers appear here -->
+                    <div class="no-timers">No active focus timers.</div>
+                </div>
+                <div class="focus-controls">
+                    <button class="qa-btn focus-btn" onclick="startFocusTimer('eye_rest', 1200)">👁️ Eye</button>
+                    <button class="qa-btn focus-btn" onclick="startFocusTimer('walk_break', 300)">🚶 Walk</button>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <button class="qa-btn" onclick="sendCommand('show desktop')">🖥️ Desk</button>
+                <button class="qa-btn" onclick="sendCommand('take screenshot')">📸 Snap</button>
+                <button class="qa-btn" onclick="sendCommand('lock screen')">🔒 Lock</button>
+                <button class="qa-btn" onclick="sendCommand('volume up')">🔊 Vol+</button>
+            </div>
+        </aside>
+
+        <!-- Main Interaction Area -->
+        <main class="chat-panel">
+            <!-- Dynamic Orb -->
+            <div class="orb-container">
+                <canvas id="neon-orb" width="120" height="120"></canvas>
+                <div id="status-text" class="status-indicator font-orbitron">IDLE</div>
+            </div>
+
+            <!-- Chat History -->
+            <div id="chat-history" class="chat-history glass-panel">
+                <div class="message sys-msg">
+                    <div class="msg-content">N.E.O.N. v2 Core online. Awaiting commands.</div>
+                </div>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="input-area glass-panel">
+                <button id="btn-mic" class="mic-btn">🎙️</button>
+                <input type="text" id="cmd-input" placeholder="Give me a command..." autocomplete="off">
+                <button id="btn-send" class="send-btn">➤</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="orb.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
